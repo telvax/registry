@@ -1,0 +1,48 @@
+name: Check
+
+# Every pull request is checked with `tvpm registry check` before a maintainer reviews it: the index and the archives agree,
+# published files did not change, the author owns the names it touches, and each new version passes `telvax check` and
+# `telvax test`. The packages are code from the pull request, so this runs on `pull_request` (no secrets, a read-only token).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: head
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - name: Install Telvax
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/telvax/telvax/main/scripts/install.sh | sh
+          echo "$HOME/.telvax/bin" >> "$GITHUB_PATH"
+      - name: Check the registry
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          TVPM_HOME: ${{ runner.temp }}/tvpm-home
+        run: |
+          telvax --version
+          if ! tvpm --help | grep -q "tvpm registry check"; then
+            echo "::error::the installed tvpm has no 'registry check' yet; it comes with the next release of Telvax (telvax/telvax#354)"
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            tvpm registry check head --base base --author "$AUTHOR"
+          else
+            tvpm registry check head
+          fi

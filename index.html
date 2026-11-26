@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telvax packages</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1b1b1f; --muted: #5f6270; --line: #e3e4ea; --accent: #4b3fd6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131318; --fg: #ececf1; --muted: #9a9cab; --line: #2a2b35; --accent: #a59cff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 20px; }
+  input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  ul { list-style: none; padding: 0; margin: 16px 0 0; }
+  li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  code { color: var(--accent); }
+  .v { color: var(--muted); margin-left: 8px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Telvax packages</h1>
+  <p>The registry of <code>tvpm</code>. <code>tvpm search &lt;text&gt;</code> finds the same list; <a href="https://github.com/telvax/registry#publishing">publishing</a> is a pull request.</p>
+  <input id="q" type="search" placeholder="Search by name or description" aria-label="Search packages">
+  <ul id="list"><li>Loading…</li></ul>
+</main>
+<script>
+  const list = document.getElementById('list');
+  const q = document.getElementById('q');
+  let names = [];
+  function show() {
+    const t = q.value.trim().toLowerCase();
+    const rows = names.filter(n => n.name.includes(t) || (n.description || '').toLowerCase().includes(t));
+    list.replaceChildren(...(rows.length ? rows.map(n => {
+      const li = document.createElement('li');
+      const c = document.createElement('code'); c.textContent = n.name; li.append(c);
+      const v = document.createElement('span'); v.className = 'v'; v.textContent = n.version || 'no usable version'; li.append(v);
+      if (n.description) { const d = document.createElement('div'); d.textContent = n.description; li.append(d); }
+      return li;
+    }) : [Object.assign(document.createElement('li'), { textContent: names.length ? 'No package matches.' : 'No packages yet.' })]));
+  }
+  fetch('names.json').then(r => r.json()).then(n => { names = n; show(); })
+    .catch(() => { list.replaceChildren(Object.assign(document.createElement('li'), { textContent: 'The list could not be loaded.' })); });
+  q.addEventListener('input', show);
+</script>
+</body>
+</html>
