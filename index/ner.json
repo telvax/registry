@@ -1,0 +1,1 @@
+{"name":"ner","vers":"0.1.0","deps":[],"cksum":"5b376893dd6b8d9272af01c8b9612aca6777c85c515de0443e1abba1e87e404b","yanked":false,"description":"Named entities with a token-classification model exported to ONNX (BERT, DistilBERT), on std.onnx: the simple aggregation of transformers' pipeline"}

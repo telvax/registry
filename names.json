@@ -1,1 +1,7 @@
-[]
+[
+{"name":"aws","version":"0.1.0","description":"AWS for Telvax: SigV4 request signing, the credential chain, S3, Bedrock (Converse and its stream), DynamoDB and SQS"},
+{"name":"learn","version":"0.1.0","description":"Models for Telvax on std.ml and std.sparse: text vectorizers, Naive Bayes, linear and logistic regression, SVC with kernels, k-nearest neighbours, random forests"},
+{"name":"marian","version":"0.1.0","description":"Translation with MarianMT models (Helsinki-NLP opus-mt) exported to ONNX, on std.onnx: the beam search of transformers' generate"},
+{"name":"mlflow","version":"0.1.0","description":"An MLflow client for Telvax: experiments, runs, params, metrics, artifacts and the model registry, over the REST API"},
+{"name":"ner","version":"0.1.0","description":"Named entities with a token-classification model exported to ONNX (BERT, DistilBERT), on std.onnx: the simple aggregation of transformers' pipeline"}
+]

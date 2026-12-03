@@ -1,0 +1,1 @@
+{"name":"mlflow","vers":"0.1.0","deps":[],"cksum":"5b8aaee9af0a7a85af336095a7381792cb27c92e4e8eba47136b043d2c2a73e1","yanked":false,"description":"An MLflow client for Telvax: experiments, runs, params, metrics, artifacts and the model registry, over the REST API"}

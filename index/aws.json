@@ -1,0 +1,1 @@
+{"name":"aws","vers":"0.1.0","deps":[],"cksum":"c0127fa11611fdd04a7aa2cdb6372033f249e678d1167720bd415f576402bbbb","yanked":false,"description":"AWS for Telvax: SigV4 request signing, the credential chain, S3, Bedrock (Converse and its stream), DynamoDB and SQS"}

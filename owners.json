@@ -1,1 +1,17 @@
-{}
+{
+  "aws": [
+    "ntsation"
+  ],
+  "learn": [
+    "ntsation"
+  ],
+  "marian": [
+    "ntsation"
+  ],
+  "mlflow": [
+    "ntsation"
+  ],
+  "ner": [
+    "ntsation"
+  ]
+}

@@ -1,0 +1,1 @@
+{"name":"learn","vers":"0.1.0","deps":[],"cksum":"d34f422d3c352eea9ad1f951f0bceee5b05bfea7ab4d2e241853344c819aa6d8","yanked":false,"description":"Models for Telvax on std.ml and std.sparse: text vectorizers, Naive Bayes, linear and logistic regression, SVC with kernels, k-nearest neighbours, random forests"}
