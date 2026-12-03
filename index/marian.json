@@ -1,0 +1,1 @@
+{"name":"marian","vers":"0.1.0","deps":[],"cksum":"fe2413a5b91674553b4b47008f5137d2da6e50e5a7cce9fbbcc6b693f7857bb7","yanked":false,"description":"Translation with MarianMT models (Helsinki-NLP opus-mt) exported to ONNX, on std.onnx: the beam search of transformers' generate"}
